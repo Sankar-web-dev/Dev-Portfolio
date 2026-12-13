@@ -2,6 +2,8 @@
 // Plays the bundled /audio/f1-theme.mp3 on explicit user toggle (never autoplays),
 // plus crisp Web Audio feedback tones for starting lights and UI controls.
 
+import { BASE_PATH } from "./base-path";
+
 class F1AudioEngine {
   private ctx: AudioContext | null = null;
   private muted = true;
@@ -44,7 +46,7 @@ class F1AudioEngine {
     this.themeRunning = true;
 
     if (!this.htmlAudio) {
-      this.htmlAudio = new Audio("/audio/f1-theme.mp3");
+      this.htmlAudio = new Audio(`${BASE_PATH}/audio/f1-theme.mp3`);
       this.htmlAudio.loop = true;
       this.htmlAudio.volume = 0.65;
     }

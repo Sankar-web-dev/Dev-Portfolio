@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/base-path";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -102,7 +103,7 @@ export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
         className="pointer-events-none absolute inset-0 z-0 will-change-transform"
       >
         <Image
-          src="/images/hero-car.webp"
+          src={`${BASE_PATH}/images/hero-car.webp`}
           alt="Obsidian carbon-fiber Formula 1 race car backdrop"
           fill
           priority

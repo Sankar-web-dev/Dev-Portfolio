@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/base-path";
 import { Flame, Gauge, Play, RotateCcw, Timer } from "lucide-react";
 import { f1Audio } from "@/lib/audio";
 
@@ -146,7 +147,7 @@ export function PitWallSection({ speedKmh, onReplayIntro }: PitWallSectionProps)
           {/* Interaction 1: F1 Starting Lights Reaction Challenge */}
           <div className="clip-chamfer-md relative min-w-0 overflow-hidden border border-white/15 bg-[#141519] p-6 sm:p-8 lg:col-span-6">
             <Image
-              src="/images/cockpit-wheel.webp"
+              src={`${BASE_PATH}/images/cockpit-wheel.webp`}
               alt="Formula 1 carbon steering wheel cockpit"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -315,7 +316,7 @@ export function PitWallSection({ speedKmh, onReplayIntro }: PitWallSectionProps)
               {/* Dynamic Car Preview */}
               <div className="relative mt-5 aspect-[16/8] w-full overflow-hidden border border-white/10 bg-[#08090B]">
                 <Image
-                  src="/images/car-side-profile.webp"
+                  src={`${BASE_PATH}/images/car-side-profile.webp`}
                   alt={`Formula 1 car in ${activeLivery.name} livery`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"

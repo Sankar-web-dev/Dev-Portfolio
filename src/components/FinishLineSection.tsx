@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/base-path";
 import {
   ArrowUp,
   Check,
@@ -63,7 +64,7 @@ export function FinishLineSection({ onNavigate }: FinishLineSectionProps) {
       <div className="relative py-24 sm:py-32">
         <div className="pointer-events-none absolute inset-0">
           <Image
-            src="/images/finish-line.webp"
+            src={`${BASE_PATH}/images/finish-line.webp`}
             alt="Night Formula 1 chequered finish line"
             fill
             sizes="100vw"

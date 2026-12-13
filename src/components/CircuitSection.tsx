@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/base-path";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Briefcase, GraduationCap, Flag } from "lucide-react";
@@ -99,7 +100,7 @@ export function CircuitSection() {
       {/* Aerial Circuit Backdrop */}
       <div className="pointer-events-none absolute inset-0">
         <Image
-          src="/images/aerial-circuit.webp"
+          src={`${BASE_PATH}/images/aerial-circuit.webp`}
           alt=""
           fill
           sizes="100vw"

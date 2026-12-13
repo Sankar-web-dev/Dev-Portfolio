@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/base-path";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -72,7 +73,7 @@ export function GarageSection() {
       {/* Background Dark Pit Garage Texture */}
       <div className="pointer-events-none absolute inset-0">
         <Image
-          src="/images/dark-garage.webp"
+          src={`${BASE_PATH}/images/dark-garage.webp`}
           alt=""
           fill
           sizes="100vw"
@@ -152,7 +153,7 @@ export function GarageSection() {
             <div className="bg-micro-grid relative aspect-[16/9] w-full overflow-hidden border border-white/10 bg-[#08090B]">
               {/* Side-Profile F1 Studio Render */}
               <Image
-                src="/images/car-side-profile.webp"
+                src={`${BASE_PATH}/images/car-side-profile.webp`}
                 alt="Formula 1 car side profile engineering blueprint"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"

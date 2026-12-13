@@ -1,3 +1,5 @@
+import { BASE_PATH } from "@/lib/base-path";
+
 export interface SkillCategory {
   id: string;
   systemName: string;
@@ -73,8 +75,8 @@ export const DRIVER_PROFILE = {
     "Passionate Full-Stack Developer with hands-on experience in building scalable, secure, and user-friendly web applications using modern frontend and backend technologies. Skilled in developing end-to-end features, integrating authentication and database systems, and implementing role-based access control workflows.",
   githubBioNote:
     "Strong problem-solving abilities (120+ LeetCode problems solved) with a commitment to writing maintainable code, continuous learning, and delivering reliable solutions. Off-track: I play keyboard.",
-  photo: "/images/driver-f1-portrait.webp",
-  resumePdfUrl: "/resume.pdf",
+  photo: `${BASE_PATH}/images/driver-f1-portrait.webp`,
+  resumePdfUrl: `${BASE_PATH}/resume.pdf`,
   email: "gomathysankar2005@gmail.com",
   github: "https://github.com/Sankar-web-dev",
   linkedin: "https://www.linkedin.com/in/gomathysankar-r/",
@@ -96,7 +98,7 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     description:
       "Core runtime languages powering scalable web servers, typed frontends, Python AI services, and algorithmic DSA problem solving.",
     hotspot: { x: 60, y: 50 },
-    image: "/images/carbon-engine.webp",
+    image: `${BASE_PATH}/images/carbon-engine.webp`,
     telemetrySpec: "MULTI-PARADIGM RUNTIME // TYPED & OBJECT-ORIENTED",
     skills: [
       { name: "Java", short: "JV", role: "OOP & Data Structures / Algorithms" },
@@ -113,7 +115,7 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     description:
       "Precision interface engineering for fast, responsive, accessible web and desktop user experiences.",
     hotspot: { x: 18, y: 66 },
-    image: "/images/hero-car.webp",
+    image: `${BASE_PATH}/images/hero-car.webp`,
     telemetrySpec: "NEXT.JS APP ROUTER // REACT & TAILWIND",
     skills: [
       { name: "Next.js", short: "NX", role: "SSR, App Router & full-stack apps" },
@@ -131,7 +133,7 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     description:
       "Secure REST APIs, multi-level RBAC/PBAC authorization workflows, and Python/Node service architectures.",
     hotspot: { x: 70, y: 56 },
-    image: "/images/dark-garage.webp",
+    image: `${BASE_PATH}/images/dark-garage.webp`,
     telemetrySpec: "REST APIS // RBAC & AUTHENTICATION",
     skills: [
       { name: "Node.js", short: "ND", role: "Scalable server runtime" },
@@ -149,7 +151,7 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     description:
       "Relational, NoSQL, embedded offline SQLite, caching with Redis, and type-safe Prisma & Drizzle ORM layers.",
     hotspot: { x: 49, y: 62 },
-    image: "/images/racing-tyres.webp",
+    image: `${BASE_PATH}/images/racing-tyres.webp`,
     telemetrySpec: "SQL, NOSQL & REDIS // PRISMA & DRIZZLE",
     skills: [
       { name: "PostgreSQL", short: "PG", role: "Relational schemas & integrity" },
@@ -168,7 +170,7 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     description:
       "Cloud infrastructure, managed auth/realtime backends, containerization, and edge deployments.",
     hotspot: { x: 43, y: 40 },
-    image: "/images/cockpit-wheel.webp",
+    image: `${BASE_PATH}/images/cockpit-wheel.webp`,
     telemetrySpec: "AWS // SUPABASE, DOCKER & VERCEL",
     skills: [
       { name: "AWS", short: "AWS", role: "Cloud Practitioner certified workflows" },
@@ -186,7 +188,7 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     description:
       "Developer tooling, API diagnostics, version control, and computer science engineering fundamentals.",
     hotspot: { x: 82, y: 44 },
-    image: "/images/pit-lane.webp",
+    image: `${BASE_PATH}/images/pit-lane.webp`,
     telemetrySpec: "GIT, POSTMAN // DSA, OOP, DBMS & RBAC",
     skills: [
       { name: "Git & GitHub", short: "GT", role: "Version control & collaboration" },
@@ -224,7 +226,7 @@ export const GRAND_PRIX_PROJECTS: ProjectEntry[] = [
       "shadcn/ui",
     ],
     githubUrl: "https://github.com/Sankar-web-dev",
-    image: "/images/project-campusconnect.webp",
+    image: `${BASE_PATH}/images/project-campusconnect.webp`,
     accentLabel: "RBAC + PBAC ENGINE",
   },
   {
@@ -245,7 +247,7 @@ export const GRAND_PRIX_PROJECTS: ProjectEntry[] = [
     techStack: ["Next.js", "Flask", "Python", "Supabase"],
     githubUrl: "https://github.com/Sankar2316046/cognify-student",
     liveUrl: "https://cognify-teacher.vercel.app",
-    image: "/images/project-cognify.webp",
+    image: `${BASE_PATH}/images/project-cognify.webp`,
     accentLabel: "FLASK AI PIPELINE",
   },
   {
@@ -264,7 +266,7 @@ export const GRAND_PRIX_PROJECTS: ProjectEntry[] = [
       "Responsive operational scheduling interface designed for mission-critical reliability",
     ],
     techStack: ["Electron.js", "SQLite", "Desktop UI", "Scheduling Engine"],
-    image: "/images/project-navywatch.webp",
+    image: `${BASE_PATH}/images/project-navywatch.webp`,
     accentLabel: "OFFLINE ELECTRON + SQLITE",
   },
 ];
@@ -335,7 +337,7 @@ export const PODIUM_TROPHIES: TrophyItem[] = [
     metric: "AWS CLOUD",
     detail:
       "Validated foundational cloud architecture, security, pricing, and core AWS deployment services.",
-    image: "/images/cockpit-wheel.webp",
+    image: `${BASE_PATH}/images/cockpit-wheel.webp`,
   },
   {
     id: "cert-amazon-fs",
@@ -347,7 +349,7 @@ export const PODIUM_TROPHIES: TrophyItem[] = [
     metric: "FULL STACK",
     detail:
       "Completed structured full-stack engineering certification covering frontend, backend APIs, and databases.",
-    image: "/images/carbon-engine.webp",
+    image: `${BASE_PATH}/images/carbon-engine.webp`,
   },
   {
     id: "cert-csc",
@@ -359,7 +361,7 @@ export const PODIUM_TROPHIES: TrophyItem[] = [
     metric: "DIPLOMA",
     detail:
       "Comprehensive full-stack web development training spanning core languages, databases, and UI engineering.",
-    image: "/images/dark-garage.webp",
+    image: `${BASE_PATH}/images/dark-garage.webp`,
   },
   {
     id: "ach-hackathon",
@@ -371,7 +373,7 @@ export const PODIUM_TROPHIES: TrophyItem[] = [
     metric: "2ND PLACE",
     detail:
       "Secured 2nd place in an intra-college hackathon, solved 120+ LeetCode problems, and mentored Webzenith's 100 Days Bootcamp.",
-    image: "/images/racing-helmet.webp",
+    image: `${BASE_PATH}/images/racing-helmet.webp`,
   },
 ];
 

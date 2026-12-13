@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import { BASE_PATH } from "@/lib/base-path";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GraduationCap, Briefcase, Cpu, Music } from "lucide-react";
@@ -43,7 +44,7 @@ export function DriverSection() {
       {/* Subtle Helmet Studio Backdrop on Right */}
       <div className="pointer-events-none absolute right-0 top-0 h-full w-full lg:w-1/2">
         <Image
-          src="/images/racing-helmet.webp"
+          src={`${BASE_PATH}/images/racing-helmet.webp`}
           alt=""
           fill
           sizes="50vw"
