@@ -143,7 +143,7 @@ export function GarageSection() {
         {/* Main Interactive Car Blueprint + Subsystem Telemetry Panel */}
         <div className="garage-reveal grid gap-6 lg:grid-cols-12">
           {/* Left: Interactive F1 Side-Profile Blueprint */}
-          <div className="clip-chamfer-md relative overflow-hidden border border-white/15 bg-[#0C0D11] p-4 sm:p-6 lg:col-span-7">
+          <div className="clip-chamfer-md relative min-w-0 overflow-hidden border border-white/15 bg-[#0C0D11] p-4 sm:p-6 lg:col-span-7">
             <div className="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-[#92949C]">
               <span>CHASSIS BLUEPRINT // GS-46 SPEC</span>
               <span className="text-[#00E676]">ACTIVE: {activeSystem.systemName}</span>
@@ -227,7 +227,7 @@ export function GarageSection() {
           </div>
 
           {/* Right: Active System Detail & Skills Bay */}
-          <div className="clip-chamfer-md flex flex-col justify-between border border-white/15 bg-[#141519] p-5 sm:p-6 lg:col-span-5">
+          <div className="clip-chamfer-md flex min-w-0 flex-col justify-between border border-white/15 bg-[#141519] p-5 sm:p-6 lg:col-span-5">
             <div>
               {/* Macro Component Photo Header */}
               <div className="relative mb-5 aspect-[16/8] w-full overflow-hidden border border-white/10 bg-[#08090B]">

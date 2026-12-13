@@ -71,7 +71,7 @@ export function DriverSection() {
         {/* Main Driver Grid */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Driver Portrait Column */}
-          <div className="driver-animate lg:col-span-5">
+          <div className="driver-animate min-w-0 lg:col-span-5">
             <div className="clip-chamfer-md relative overflow-hidden border border-white/15 bg-[#141519] p-3">
               {/* Top Racing Bar */}
               <div className="mb-3 flex items-center justify-between px-1">
@@ -84,10 +84,10 @@ export function DriverSection() {
                 </span>
               </div>
 
-              <div className="relative aspect-square w-full overflow-hidden border border-white/10 bg-[#08090B]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border border-white/10 bg-[#08090B]">
                 <Image
                   src={DRIVER_PROFILE.photo}
-                  alt="Gomathysankar R — Full Stack Developer portrait"
+                  alt="Gomathy Sankar R in Formula 1 racing suit and carbon helmet"
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-top"
@@ -126,7 +126,7 @@ export function DriverSection() {
           </div>
 
           {/* Driver Bio, Goals & Stats Column */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="min-w-0 lg:col-span-7 space-y-6">
             {/* Bio Panel */}
             <div className="driver-animate clip-chamfer-tr border border-white/12 bg-[#141519]/90 p-6 sm:p-8">
               <div className="mb-4 flex items-center gap-3">
@@ -157,7 +157,7 @@ export function DriverSection() {
                     B.E. Computer Science &amp; Engineering
                   </p>
                   <p className="mt-1 text-xs text-[#92949C]">
-                    S.A Engineering College · 3rd Year · Current CGPA: 9.04
+                    S.A. Engineering College · 2023 – 2027 · CGPA: 9.01
                   </p>
                 </div>
 
@@ -172,7 +172,7 @@ export function DriverSection() {
                     Full Stack Developer Intern
                   </p>
                   <p className="mt-1 text-xs text-[#92949C]">
-                    Webzenith Solutions (Dec 2025 – Present) · React &amp; Node.js
+                    Webzenith Solutions (Dec 2024 – Nov 2026) · Next.js &amp; Supabase
                   </p>
                 </div>
 
@@ -180,12 +180,12 @@ export function DriverSection() {
                   <div className="flex items-center gap-2 text-[#FF1801]">
                     <Cpu className="h-4 w-4" />
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
-                      CAREER INTERESTS
+                      CORE SPECIALTIES
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#F5F5F5]/90">
-                    Cloud-native full-stack web architecture, AI workflow integration, Data
-                    Structures &amp; Algorithms, and IoT systems.
+                    End-to-end Next.js &amp; Node.js/NestJS apps, Supabase &amp; Firebase auth,
+                    RBAC/PBAC authorization workflows, and Python/Flask AI pipelines.
                   </p>
                 </div>
 
@@ -193,12 +193,12 @@ export function DriverSection() {
                   <div className="flex items-center gap-2 text-[#F5F5F5]">
                     <Music className="h-4 w-4 text-[#FF1801]" />
                     <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
-                      OFF-TRACK &amp; GOALS
+                      MENTORSHIP &amp; OFF-TRACK
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[#F5F5F5]/90">
-                    Turning complex problems into scalable, intuitive products. Off the track:
-                    playing keyboard.
+                    Selected Mentor for Webzenith&apos;s 100 Days Bootcamp · 120+ LeetCode solved
+                    · Off-track: playing keyboard.
                   </p>
                 </div>
               </div>

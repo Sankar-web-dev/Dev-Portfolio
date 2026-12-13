@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -139,11 +138,11 @@ export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-end gap-10 lg:grid-cols-12">
           {/* Left Developer Identity */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             {/* Availability & Role Badge */}
-            <div className="hero-reveal mb-5 inline-flex items-center gap-2.5 border border-white/15 bg-[#141519]/92 px-3.5 py-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#00E676] animate-telemetry-pulse" />
-              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5F5F5]">
+            <div className="hero-reveal mb-5 inline-flex max-w-full items-center gap-2.5 border border-white/15 bg-[#141519]/92 px-3 py-1.5">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#00E676] animate-telemetry-pulse" />
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#F5F5F5] sm:text-[11px] sm:tracking-[0.18em]">
                 OPEN TO SOFTWARE ENGINEERING &amp; FULL-STACK ROLES
               </span>
             </div>
@@ -182,13 +181,15 @@ export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </MagneticButton>
 
-              <Link
-                href="/resume"
+              <a
+                href={DRIVER_PROFILE.resumePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="clip-chamfer-sm inline-flex items-center gap-2.5 border border-white/25 bg-[#141519]/92 px-6 py-3.5 font-hud text-sm font-bold uppercase tracking-[0.16em] text-[#F5F5F5] transition-colors hover:border-[#FF1801] hover:bg-[#1b1d24]"
               >
                 <FileText className="h-4 w-4 text-[#FF1801]" />
-                <span>Download Resume</span>
-              </Link>
+                <span>Resume (PDF)</span>
+              </a>
 
               <button
                 type="button"
@@ -202,7 +203,7 @@ export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
           </div>
 
           {/* Right Recruiter Snapshot Card (F1 Telemetry Styled) */}
-          <div className="hero-reveal lg:col-span-5">
+          <div className="hero-reveal min-w-0 lg:col-span-5">
             <div className="clip-chamfer-md border border-white/15 bg-[#141519]/94 p-5 sm:p-6 backdrop-blur-sm">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#F5F5F5]">
@@ -254,10 +255,10 @@ export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
                       "React",
                       "TypeScript",
                       "Node.js",
-                      "Nest.js",
+                      "NestJS",
+                      "Python / Flask",
                       "PostgreSQL",
-                      "Supabase",
-                      "Docker",
+                      "AWS & Docker",
                     ].map((tech) => (
                       <span
                         key={tech}
@@ -292,7 +293,7 @@ export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
                   </a>
                 </div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#92949C]">
-                  18 PUBLIC REPOS
+                  {DRIVER_PROFILE.location.toUpperCase()}
                 </span>
               </div>
             </div>

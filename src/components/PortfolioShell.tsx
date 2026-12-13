@@ -37,7 +37,8 @@ export function PortfolioShell() {
     const id = requestAnimationFrame(() => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const seen = sessionStorage.getItem(INTRO_SESSION_KEY);
-      if (reduced || seen) {
+      const hasHash = Boolean(window.location.hash);
+      if (reduced || seen || hasHash) {
         setIntroMode("done");
       } else {
         setIntroMode("loader");
@@ -170,7 +171,7 @@ export function PortfolioShell() {
         onNavigate={handleNavigate}
       />
 
-      <main>
+      <main className="w-full overflow-x-clip">
         <HeroSection ready={introMode === "done"} onNavigate={handleNavigate} />
         <DriverSection />
         <GarageSection />

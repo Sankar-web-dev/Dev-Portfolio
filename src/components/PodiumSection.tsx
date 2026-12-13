@@ -93,15 +93,15 @@ export function PodiumSection() {
         <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-white/10 pb-6">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#FF1801]">
-              HIGHLIGHTS &amp; CREDENTIALS // TROPHY PODIUM
+              CERTIFICATIONS &amp; ACHIEVEMENTS // TROPHY PODIUM
             </p>
             <h2 className="mt-2 font-display text-4xl font-black uppercase tracking-tight text-[#F5F5F5] sm:text-6xl">
-              ACHIEVEMENTS &amp; MILESTONES
+              CERTIFICATIONS &amp; HONOURS
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#92949C]">
-            Verified academic standings, industry deployment experience, and
-            open-source engineering milestones—zero fabricated awards.
+            Verified industry certifications, hackathon podium finishes, mentorship,
+            and competitive problem-solving milestones.
           </p>
         </div>
 

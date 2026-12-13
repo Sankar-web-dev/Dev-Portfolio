@@ -24,14 +24,10 @@ export interface ProjectEntry {
   problemsSolved: string;
   keyFeatures: string[];
   techStack: string[];
-  githubUrl: string;
-  githubAvailable: boolean;
-  liveUrl: string;
-  liveAvailable: boolean;
-  statusNote?: string;
+  githubUrl?: string;
+  liveUrl?: string;
   image: string;
   accentLabel: string;
-  previewType: "cognify" | "ai-summarizer" | "stock";
 }
 
 export interface JourneyCheckpoint {
@@ -40,9 +36,11 @@ export interface JourneyCheckpoint {
   year: string;
   title: string;
   organization: string;
+  location?: string;
   category: "Education" | "Experience";
   metric?: string;
   description: string;
+  highlights?: string[];
   tech?: string[];
   circuitPoint: { x: number; y: number };
 }
@@ -60,29 +58,32 @@ export interface TrophyItem {
 }
 
 export const DRIVER_PROFILE = {
-  name: "GOMATHYSANKAR R",
-  shortName: "GOMATHYSANKAR",
+  name: "GOMATHY SANKAR R",
+  shortName: "GOMATHY SANKAR",
   monogram: "GS",
   carNumber: "46",
-  designation: "Full Stack Developer | Building Scalable Web Apps",
-  secondaryRole: "BE CSE Student · AI Enthusiast",
+  designation: "Full-Stack Developer | Building Scalable & Secure Web Apps",
+  secondaryRole: "B.E. CSE (9.01 CGPA) · Webzenith Solutions Intern",
+  location: "Chennai, Tamil Nadu",
+  phone: "+91 93639 97191",
   slogan: "ENGINEERED FOR PERFORMANCE. BUILT FOR THE FUTURE.",
   heroIntro:
-    "I'm a CSE student passionate about creating innovative solutions. Specializing in modern web technologies and cloud-native applications.",
+    "Passionate Full-Stack Developer with hands-on experience building scalable, secure, and user-friendly web applications using Next.js, TypeScript, Node.js, Python, and modern databases.",
   aboutBio:
-    "I'm a passionate Full Stack Developer and CSE Final year student with a strong focus on building scalable, user-friendly web applications. I love turning complex problems into simple, beautiful, and intuitive solutions.",
+    "Passionate Full-Stack Developer with hands-on experience in building scalable, secure, and user-friendly web applications using modern frontend and backend technologies. Skilled in developing end-to-end features, integrating authentication and database systems, and implementing role-based access control workflows.",
   githubBioNote:
-    "Currently sharpening Data Structures & Algorithms, integrating AI into full-stack workflows, and exploring IoT systems. Off-track: I play keyboard.",
-  photo: "/images/driver-profile.webp",
+    "Strong problem-solving abilities (120+ LeetCode problems solved) with a commitment to writing maintainable code, continuous learning, and delivering reliable solutions. Off-track: I play keyboard.",
+  photo: "/images/driver-f1-portrait.webp",
+  resumePdfUrl: "/resume.pdf",
   email: "gomathysankar2005@gmail.com",
   github: "https://github.com/Sankar-web-dev",
   linkedin: "https://www.linkedin.com/in/gomathysankar-r/",
   portfolioUrl: "https://sankar-dev.me/",
   stats: [
-    { label: "B.E. CSE CGPA", value: "9.01", unit: "/ 10.0", detail: "S.A Engineering College" },
-    { label: "HSC SCORE", value: "509", unit: "/ 600", detail: "Maths & Computer Science" },
-    { label: "PUBLIC REPOS", value: "18", unit: "REPOS", detail: "GitHub Pro · 52+ Yearly Commits" },
-    { label: "ACTIVE GRID", value: "INTERN", unit: "DEC 2024+", detail: "Webzenith Solutions" },
+    { label: "B.E. CSE CGPA", value: "9.01", unit: "/ 10.0", detail: "S.A. Engineering College (2023–2027)" },
+    { label: "LEETCODE", value: "120+", unit: "SOLVED", detail: "DSA & Problem Solving" },
+    { label: "HACKATHON", value: "2ND", unit: "PLACE", detail: "Intra-College Hackathon" },
+    { label: "MENTORSHIP", value: "100", unit: "DAYS", detail: "Webzenith Bootcamp Mentor" },
   ],
 };
 
@@ -93,17 +94,15 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     code: "ICE-01",
     domain: "Programming Languages",
     description:
-      "Core runtime combustion powering full-stack architectures, algorithmic problem solving, and systems fundamentals.",
+      "Core runtime languages powering scalable web servers, typed frontends, Python AI services, and algorithmic DSA problem solving.",
     hotspot: { x: 60, y: 50 },
     image: "/images/carbon-engine.webp",
-    telemetrySpec: "MULTI-PARADIGM RUNTIME // TYPED & SYSTEMS",
+    telemetrySpec: "MULTI-PARADIGM RUNTIME // TYPED & OBJECT-ORIENTED",
     skills: [
-      { name: "TypeScript", short: "TS", role: "Type-safe full-stack development" },
-      { name: "JavaScript", short: "JS", role: "Async browser & server execution" },
-      { name: "Python", short: "PY", role: "Django backends & AI workflows" },
-      { name: "Java", short: "JV", role: "Object-oriented & DSA foundations" },
-      { name: "C", short: "C", role: "Low-level memory & systems logic" },
-      // { name: "C++", short: "C++", role: "Competitive algorithms & speed" },
+      { name: "Java", short: "JV", role: "OOP & Data Structures / Algorithms" },
+      { name: "Python", short: "PY", role: "Flask backends & AI processing" },
+      { name: "JavaScript", short: "JS", role: "Full-stack web & async systems" },
+      { name: "TypeScript", short: "TS", role: "End-to-end static type safety" },
     ],
   },
   {
@@ -112,18 +111,16 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     code: "AERO-02",
     domain: "Frontend Development",
     description:
-      "Precision surface sculpting and zero-drag user interfaces engineered for responsive speed and visual clarity.",
+      "Precision interface engineering for fast, responsive, accessible web and desktop user experiences.",
     hotspot: { x: 18, y: 66 },
     image: "/images/hero-car.webp",
-    telemetrySpec: "APP ROUTER // SSR & MOTION PIPELINE",
+    telemetrySpec: "NEXT.JS APP ROUTER // REACT & TAILWIND",
     skills: [
-      { name: "React", short: "RE", role: "Component state & interactive UI" },
-      { name: "Next.js", short: "NX", role: "App Router, SSR & edge optimization" },
-      { name: "Tailwind CSS", short: "TW", role: "Utility-first design systems" },
-      { name: "shadcn/ui", short: "UI", role: "Accessible Radix primitives" },
-      { name: "HTML5", short: "H5", role: "Semantic document architecture" },
-      { name: "CSS3", short: "C3", role: "Modern grid, flex & motion" },
-      { name: "Bootstrap", short: "BS", role: "Rapid responsive layouts" },
+      { name: "Next.js", short: "NX", role: "SSR, App Router & full-stack apps" },
+      { name: "React.js", short: "RE", role: "Modular component architecture" },
+      { name: "Tailwind CSS", short: "TW", role: "Responsive design systems" },
+      { name: "shadcn/ui", short: "UI", role: "Accessible UI primitives" },
+      { name: "HTML / CSS", short: "H5", role: "Semantic markup & modern CSS" },
     ],
   },
   {
@@ -132,34 +129,35 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     code: "MGU-03",
     domain: "Backend Development",
     description:
-      "High-torque API delivery, authentication guards, server routes, and AI inference orchestration.",
+      "Secure REST APIs, multi-level RBAC/PBAC authorization workflows, and Python/Node service architectures.",
     hotspot: { x: 70, y: 56 },
     image: "/images/dark-garage.webp",
-    telemetrySpec: "API ROUTES // AUTH & AI ORCHESTRATION",
+    telemetrySpec: "REST APIS // RBAC & AUTHENTICATION",
     skills: [
-      { name: "Node.js", short: "ND", role: "Event-driven backend services" },
-      { name: "Express.js", short: "EX", role: "RESTful routing & middleware" },
-      { name: "Django", short: "DJ", role: "Batteries-included Python APIs" },
-      { name: "TanStack Query", short: "TQ", role: "Server-state caching & sync" },
-      { name: "NestJS", short: "NS", role: "Modular TypeScript backend" },
+      { name: "Node.js", short: "ND", role: "Scalable server runtime" },
+      { name: "Express.js", short: "EX", role: "REST APIs & RBAC middleware" },
+      { name: "NestJS", short: "NS", role: "Structured enterprise backend" },
+      { name: "Flask", short: "FL", role: "Python AI processing APIs" },
+      { name: "REST APIs", short: "API", role: "Auth, RBAC & PBAC workflows" },
     ],
   },
   {
     id: "fuel",
     systemName: "FUEL SYSTEM",
     code: "FUEL-04",
-    domain: "Databases & Persistence",
+    domain: "Databases & ORMs",
     description:
-      "Structured relational storage, real-time document sync, and row-level secured persistence.",
+      "Relational, NoSQL, embedded offline SQLite, caching with Redis, and type-safe Prisma & Drizzle ORM layers.",
     hotspot: { x: 49, y: 62 },
     image: "/images/racing-tyres.webp",
-    telemetrySpec: "SQL & NOSQL // REALTIME PERSISTENCE",
+    telemetrySpec: "SQL, NOSQL & REDIS // PRISMA & DRIZZLE",
     skills: [
       { name: "PostgreSQL", short: "PG", role: "Relational schemas & integrity" },
-      { name: "Supabase", short: "SB", role: "Postgres, Auth & SSR middleware" },
-      { name: "MongoDB", short: "MG", role: "Flexible document collections" },
-      { name: "Firebase", short: "FB", role: "Realtime sync & cloud auth" },
-      { name: "MySQL", short: "MY", role: "Structured relational queries" },
+      { name: "MongoDB / Mongoose", short: "MG", role: "Document schemas & aggregations" },
+      { name: "MySQL", short: "MY", role: "Structured RDBMS queries" },
+      { name: "SQLite", short: "SQ", role: "Offline Electron local storage" },
+      { name: "Redis", short: "RD", role: "High-speed caching & state" },
+      { name: "Prisma / Drizzle ORM", short: "ORM", role: "Type-safe database modeling" },
     ],
   },
   {
@@ -168,112 +166,106 @@ export const GARAGE_SYSTEMS: SkillCategory[] = [
     code: "TEL-05",
     domain: "Cloud & Deployment",
     description:
-      "Automated CI/CD pipelines, containerized parity, and zero-downtime edge deployments.",
+      "Cloud infrastructure, managed auth/realtime backends, containerization, and edge deployments.",
     hotspot: { x: 43, y: 40 },
     image: "/images/cockpit-wheel.webp",
-    telemetrySpec: "CI/CD // CONTAINERS & EDGE HOSTING",
+    telemetrySpec: "AWS // SUPABASE, DOCKER & VERCEL",
     skills: [
-      { name: "Docker", short: "DK", role: "Reproducible container builds" },
-      { name: "Vercel", short: "VC", role: "Edge & Next.js production hosting" },
-      { name: "GitHub Actions", short: "GA", role: "Automated build & test workflows" },
-      { name: "Netlify", short: "NF", role: "Static & serverless deployments" },
+      { name: "AWS", short: "AWS", role: "Cloud Practitioner certified workflows" },
+      { name: "Supabase", short: "SB", role: "Auth, Postgres & realtime sync" },
+      { name: "Firebase", short: "FB", role: "Realtime & app services" },
+      { name: "Docker", short: "DK", role: "Consistent containerized environments" },
+      { name: "Vercel / Netlify", short: "VC", role: "Production CI/CD hosting" },
     ],
   },
   {
     id: "pitcrew",
     systemName: "PIT CREW",
     code: "PIT-06",
-    domain: "Development Tools",
+    domain: "Tools & Core CS",
     description:
-      "Version control, API diagnostics, UI prototyping, and engineering workflow tooling.",
+      "Developer tooling, API diagnostics, version control, and computer science engineering fundamentals.",
     hotspot: { x: 82, y: 44 },
     image: "/images/pit-lane.webp",
-    telemetrySpec: "VCS // API TESTING & DESIGN OPS",
+    telemetrySpec: "GIT, POSTMAN // DSA, OOP, DBMS & RBAC",
     skills: [
-      { name: "Git", short: "GT", role: "Branching, merges & history" },
-      { name: "VS Code", short: "VS", role: "Primary IDE & debugging environment" },
-      { name: "Postman", short: "PM", role: "Endpoint testing & payload inspection" },
-      { name: "Figma", short: "FG", role: "Interface wireframes & systems" },
-      { name: "Notion", short: "NT", role: "Engineering docs & sprint planning" },
+      { name: "Git & GitHub", short: "GT", role: "Version control & collaboration" },
+      { name: "Postman", short: "PM", role: "REST API testing & contracts" },
+      { name: "DSA & OOP", short: "DSA", role: "Algorithms & clean architecture" },
+      { name: "DBMS & RBAC", short: "SEC", role: "Auth, RBAC & PBAC design" },
     ],
   },
 ];
 
 export const GRAND_PRIX_PROJECTS: ProjectEntry[] = [
   {
-    id: "cognify",
+    id: "campus-connect",
     gpNumber: "GP 01",
-    circuitCode: "ROUND 01 // ED-TECH AI",
-    name: "COGNIFY",
-    subtitle: "Intelligent Assessment & Timed Student Exam Portal",
+    circuitCode: "ROUND 01 // RBAC & FULL-STACK",
+    name: "CAMPUSCONNECT",
+    subtitle: "College Club & Event Management System",
     description:
-      "A comprehensive full-stack educational platform that dynamically generates customized test questions and provides an interactive environment for students to answer and receive instant feedback.",
+      "A full-stack platform built to streamline college club management, event organization, student registration, and attendance tracking.",
     problemsSolved:
-      "Replaces static manual assessments with authenticated test distribution, tracks attempted vs. unattempted exams per domain and difficulty, and keeps timed assessments fair using a deterministic 10-second per-question timer.",
+      "Eliminated manual club coordination by implementing dynamic Role-Based (RBAC) and Policy-Based Access Control (PBAC) alongside multi-level faculty approval and automated certificate issuance workflows.",
     keyFeatures: [
-      "Supabase SSR authentication with protected middleware routing",
-      "Attempted vs. Unattempted exam separation with domain & difficulty metadata",
-      "Timed MCQ runner (10s per-question countdown, progress bar & radio selection)",
-      "TanStack React Query + React Hook Form & Zod schema validation",
+      "Dynamic RBAC and PBAC enabling admins to create custom roles with granular permissions",
+      "Multi-level workflows for event creation, faculty approval, registration, and attendance",
+      "Automated participant management and certificate issuance backed by secure REST APIs",
     ],
-    techStack: ["Next.js", "Supabase", "shadcn/ui", "TanStack Query", "Python / AI"],
-    githubUrl: "https://github.com/Sankar2316046/cognify-student",
-    githubAvailable: true,
-    liveUrl: "https://cognify-teacher.vercel.app",
-    liveAvailable: true,
-    image: "/images/night-circuit.webp",
-    accentLabel: "AI EXAM ENGINE",
-    previewType: "cognify",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Tailwind CSS",
+      "shadcn/ui",
+    ],
+    githubUrl: "https://github.com/Sankar-web-dev",
+    image: "/images/project-campusconnect.webp",
+    accentLabel: "RBAC + PBAC ENGINE",
   },
   {
-    id: "ai-summariser",
+    id: "cognify",
     gpNumber: "GP 02",
-    circuitCode: "ROUND 02 // GEN-AI NLP",
-    name: "AI SUMMARISER",
-    subtitle: "Multi-Mode AI Text Transformer (Summarize, Translate & Rewrite)",
+    circuitCode: "ROUND 02 // AI + FLASK + SUPABASE",
+    name: "COGNIFY",
+    subtitle: "AI Powered Question Generation System",
     description:
-      "An AI-powered text summarization and translation tool that condenses lengthy and complex documents into concise summaries and translates content across Tamil and English.",
+      "An AI-powered educational platform that generates assessment questions automatically from user-provided content for students and teachers.",
     problemsSolved:
-      "Eliminates reading bottlenecks for long-form technical or business copy by delivering 5-bullet structured summaries, proper-noun-preserving translations, and selectable tone rewrites in a split-pane workspace.",
+      "Removed manual quiz authoring overhead by bridging a Python Flask AI processing backend with a dual student-teacher Next.js portal and Supabase persistence.",
     keyFeatures: [
-      "Three dedicated AI modes: Summarize (5-bullet cap), Translate (Tamil / English), Rewrite",
-      "Tone selector supporting Simple, Professional, Friendly, and Funny rewrites",
-      "OpenRouter Chat Completions API backend (openai/gpt-4o-mini)",
-      "Quick sample text loader, error feedback, and one-click clipboard copy",
+      "Automatic question generation directly from user-provided study content",
+      "Dedicated student-teacher workflow for authoring, managing, and attempting tests",
+      "Python Flask backend for AI processing integrated with Supabase data management",
     ],
-    techStack: ["Next.js", "React", "Tailwind CSS", "OpenRouter / GPT-4o-mini", "shadcn/ui"],
-    githubUrl: "https://github.com/Sankar2316046/ai-summarizer",
-    githubAvailable: true,
-    liveUrl: "https://ai-summarizer-rho-two.vercel.app/",
-    liveAvailable: true,
-    image: "/images/pit-lane.webp",
-    accentLabel: "OPENROUTER PIPELINE",
-    previewType: "ai-summarizer",
+    techStack: ["Next.js", "Flask", "Python", "Supabase"],
+    githubUrl: "https://github.com/Sankar2316046/cognify-student",
+    liveUrl: "https://cognify-teacher.vercel.app",
+    image: "/images/project-cognify.webp",
+    accentLabel: "FLASK AI PIPELINE",
   },
   {
-    id: "stock-management",
+    id: "indian-navy-watch",
     gpNumber: "GP 03",
-    circuitCode: "ROUND 03 // OPERATIONS",
-    name: "STOCK MANAGEMENT SYSTEM",
-    subtitle: "Full-Stack Inventory & Operations Architecture",
+    circuitCode: "ROUND 03 // OFFLINE DESKTOP",
+    name: "INDIAN NAVY WATCH STATION",
+    subtitle: "Offline Watch Station Management System",
     description:
-      "A Next.js and Supabase full-stack inventory management application built with shadcn/ui and TanStack tooling for structured stock tracking and data tables.",
+      "An offline desktop-based management system engineered with Electron.js and SQLite for reliable local storage and naval duty scheduling.",
     problemsSolved:
-      "Designed to organize real-time inventory records, tabular filtering, and relational database updates using typed React views backed by Supabase.",
+      "Replaced error-prone manual watch rosters with automated shift allocation constrained by personnel rank, experience, qualifications, and operational rules—working 100% offline.",
     keyFeatures: [
-      "Next.js App Router frontend paired with Supabase persistence",
-      "Structured data tables powered by TanStack & shadcn/ui components",
-      "Note: Source repository is private/archived and Vercel deployment currently returns 404",
+      "Automated watch-shift allocation engine driven by rank, experience & qualifications",
+      "Offline-first desktop architecture using Electron.js and embedded SQLite database",
+      "Responsive operational scheduling interface designed for mission-critical reliability",
     ],
-    techStack: ["Next.js", "Supabase", "shadcn/ui", "TanStack"],
-    githubUrl: "https://github.com/Sankar2316046/stock-management-system",
-    githubAvailable: false,
-    liveUrl: "https://stock-management-system.vercel.app/",
-    liveAvailable: false,
-    statusNote: "Repository private / Live deployment currently offline (404)",
-    image: "/images/dark-garage.webp",
-    accentLabel: "ARCHIVE SPEC",
-    previewType: "stock",
+    techStack: ["Electron.js", "SQLite", "Desktop UI", "Scheduling Engine"],
+    image: "/images/project-navywatch.webp",
+    accentLabel: "OFFLINE ELECTRON + SQLITE",
   },
 ];
 
@@ -285,10 +277,10 @@ export const CAREER_CHECKPOINTS: JourneyCheckpoint[] = [
     title: "SSLC — 10th Grade",
     organization: "Jaya Matric Hr Sec School",
     category: "Education",
-    metric: "ALL SUBJECTS PASSED",
+    metric: "FOUNDATION PASSED",
     description:
-      "Completed 10th grade (SSLC) with all subjects passed, laying a strong foundation in mathematics, science, and languages.",
-    circuitPoint: { x: 110, y: 230 },
+      "Completed 10th grade (SSLC) with all subjects passed, building core fundamentals in mathematics and science.",
+    circuitPoint: { x: 110, y: 148 },
   },
   {
     id: "hsc",
@@ -299,85 +291,87 @@ export const CAREER_CHECKPOINTS: JourneyCheckpoint[] = [
     category: "Education",
     metric: "509 / 600 MARKS",
     description:
-      "Completed 12th grade (HSC) with 509/600 marks, focusing on mathematics and computer science.",
-    circuitPoint: { x: 355, y: 92 },
+      "Completed 12th grade (HSC) with 509/600 marks, specializing in mathematics and computer science.",
+    circuitPoint: { x: 355, y: 55 },
   },
   {
     id: "college",
     sector: "SECTOR 03",
-    year: "2023 – PRESENT",
+    year: "2023 – 2027",
     title: "B.E. Computer Science & Engineering",
-    organization: "S.A Engineering College",
+    organization: "S.A. Engineering College",
+    location: "Chennai, Tamil Nadu",
     category: "Education",
-    metric: "CGPA 9.04 · 3RD YEAR",
+    metric: "CGPA: 9.01 (PURSUING)",
     description:
-      "Pursuing Bachelor of Engineering in Computer Science at S.A Engineering College with a current CGPA of 9.04, specializing in software development and modern technologies.",
-    tech: ["DSA", "Full Stack", "Cloud-Native", "IoT"],
-    circuitPoint: { x: 645, y: 226 },
+      "Pursuing Bachelor of Engineering in Computer Science and Engineering with a 9.01 CGPA, active in hackathons, DSA (120+ LeetCode), and full-stack architecture.",
+    tech: ["DSA", "OOP", "DBMS", "Full Stack"],
+    circuitPoint: { x: 645, y: 148 },
   },
   {
     id: "webzenith",
     sector: "SECTOR 04",
-    year: "DEC 2025 – NOW",
+    year: "DEC 2024 – NOV 2026",
     title: "Full Stack Developer Intern",
     organization: "Webzenith Solutions",
+    location: "Chennai, Tamil Nadu",
     category: "Experience",
-    metric: "ACTIVE PRODUCTION",
+    metric: "ACTIVE INTERNSHIP + MENTOR",
     description:
-      "Built scalable web applications using React and Node.js. Collaborated with cross-functional teams to deliver high-quality features.",
-    tech: ["React", "Node.js", "Team Collaboration"],
-    circuitPoint: { x: 895, y: 112 },
+      "Building responsive and scalable web applications with Next.js, Supabase, Firebase, and modern backend technologies, plus mentoring Webzenith's 100 Days Bootcamp.",
+    tech: ["Next.js", "Supabase", "Firebase", "Full Stack"],
+    circuitPoint: { x: 895, y: 69 },
   },
 ];
 
 export const PODIUM_TROPHIES: TrophyItem[] = [
   {
-    id: "cgpa-pole",
-    position: "P1",
-    category: "ACADEMIC PERFORMANCE",
-    title: "9.04 CGPA — B.E. Computer Science",
-    issuer: "S.A Engineering College",
-    period: "2023 – Present (3rd Year)",
-    metric: "9.04 / 10.0",
+    id: "cert-aws",
+    position: "CERT 01",
+    category: "CLOUD CERTIFICATION",
+    title: "AWS Cloud Practitioner Certification",
+    issuer: "Amazon Web Services",
+    period: "Verified Credential",
+    metric: "AWS CLOUD",
     detail:
-      "Sustained top-tier academic telemetry across core computer science, software engineering, and systems coursework.",
-    image: "/images/racing-helmet.webp",
+      "Validated foundational cloud architecture, security, pricing, and core AWS deployment services.",
+    image: "/images/cockpit-wheel.webp",
   },
   {
-    id: "webzenith-grid",
-    position: "P2",
-    category: "INDUSTRY EXPERIENCE",
-    title: "Full Stack Developer Intern",
-    issuer: "Webzenith Solutions",
-    period: "Dec 2025 – Present",
-    metric: "REACT + NODE.JS",
+    id: "cert-amazon-fs",
+    position: "CERT 02",
+    category: "FULL-STACK CERTIFICATION",
+    title: "Full Stack Certificate — Amazon",
+    issuer: "Amazon",
+    period: "Verified Credential",
+    metric: "FULL STACK",
     detail:
-      "Shipping scalable production web features alongside cross-functional engineering teams.",
-    image: "/images/pit-lane.webp",
-  },
-  {
-    id: "hsc-distinction",
-    position: "P3",
-    category: "HIGHER SECONDARY HONOUR",
-    title: "509 / 600 — HSC Mathematics & CS",
-    issuer: "Jaya Matric Hr Sec School",
-    period: "Class of 2023",
-    metric: "84.8% SCORE",
-    detail:
-      "Completed higher secondary schooling with a concentrated track in mathematics and computer science.",
+      "Completed structured full-stack engineering certification covering frontend, backend APIs, and databases.",
     image: "/images/carbon-engine.webp",
   },
   {
-    id: "github-pro",
-    position: "CONSTRUCTOR",
-    category: "OPEN SOURCE & DEPLOYMENT",
-    title: "GitHub Pro · 18 Public Repositories",
-    issuer: "GitHub (@Sankar2316046)",
-    period: "52+ Yearly Contributions",
-    metric: "18 REPOS",
+    id: "cert-csc",
+    position: "CERT 03",
+    category: "DIPLOMA",
+    title: "Diploma in Full Stack Web Development",
+    issuer: "CSC",
+    period: "Verified Credential",
+    metric: "DIPLOMA",
     detail:
-      "Active builder across Next.js, AI tools, LMS, and hackathon prototypes including Cognify, AI Text Transformer, Eduvents, and DailyQuest.",
-    image: "/images/cockpit-wheel.webp",
+      "Comprehensive full-stack web development training spanning core languages, databases, and UI engineering.",
+    image: "/images/dark-garage.webp",
+  },
+  {
+    id: "ach-hackathon",
+    position: "P2 PODIUM",
+    category: "HACKATHON & MENTORSHIP",
+    title: "2nd Place Hackathon & Bootcamp Mentor",
+    issuer: "Intra-College Hackathon · Webzenith 100 Days",
+    period: "120+ LeetCode Solved",
+    metric: "2ND PLACE",
+    detail:
+      "Secured 2nd place in an intra-college hackathon, solved 120+ LeetCode problems, and mentored Webzenith's 100 Days Bootcamp.",
+    image: "/images/racing-helmet.webp",
   },
 ];
 
@@ -387,7 +381,7 @@ export const NAV_ITEMS = [
   { id: "garage", f1Label: "Garage", roleLabel: "Skills" },
   { id: "grand-prix", f1Label: "Grand Prix", roleLabel: "Projects" },
   { id: "circuit", f1Label: "Circuit", roleLabel: "Experience" },
-  { id: "podium", f1Label: "Podium", roleLabel: "Highlights" },
+  { id: "podium", f1Label: "Podium", roleLabel: "Certifications" },
   { id: "pit-wall", f1Label: "Pit Wall", roleLabel: "Interactive" },
   { id: "finish-line", f1Label: "Finish Line", roleLabel: "Contact" },
 ] as const;

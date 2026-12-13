@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
 import { Menu, X, Volume2, VolumeX, FileText } from "lucide-react";
 import { NAV_ITEMS, DRIVER_PROFILE } from "@/data/portfolio";
 import { f1Audio } from "@/lib/audio";
@@ -116,8 +115,8 @@ export function RaceNavigation({
           <button
             type="button"
             onClick={onToggleSound}
-            aria-label={soundMuted ? "Unmute pit audio" : "Mute pit audio"}
-            title={soundMuted ? "Enable subtle F1 telemetry audio" : "Mute audio"}
+            aria-label={soundMuted ? "Play F1 cinematic theme music" : "Mute F1 theme music"}
+            title={soundMuted ? "Play F1 Cinematic Theme Audio" : "Mute F1 Theme Audio"}
             className={`flex h-9 items-center gap-1.5 border px-2.5 font-mono text-[11px] uppercase tracking-wider transition-colors ${
               soundMuted
                 ? "border-white/15 bg-[#141519] text-[#92949C] hover:border-white/30 hover:text-[#F5F5F5]"
@@ -130,17 +129,19 @@ export function RaceNavigation({
               <Volume2 className="h-3.5 w-3.5" />
             )}
             <span className="hidden sm:inline">
-              {soundMuted ? "MUTED" : "AUDIO ON"}
+              {soundMuted ? "THEME OFF" : "F1 THEME ON"}
             </span>
           </button>
 
-          <Link
-            href="/resume"
+          <a
+            href={DRIVER_PROFILE.resumePdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="clip-chamfer-sm hidden items-center gap-1.5 bg-[#FF1801] px-3.5 py-2 font-hud text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e01500] sm:flex"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Resume</span>
-          </Link>
+          </a>
 
           <button
             type="button"
@@ -260,14 +261,16 @@ export function RaceNavigation({
             })}
           </div>
           <div className="mt-4 flex items-center gap-3">
-            <Link
-              href="/resume"
+            <a
+              href={DRIVER_PROFILE.resumePdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
               className="clip-chamfer-sm flex flex-1 items-center justify-center gap-2 bg-[#FF1801] py-2.5 font-hud text-xs font-bold uppercase tracking-widest text-white"
             >
               <FileText className="h-4 w-4" />
-              <span>View / Download Resume</span>
-            </Link>
+              <span>Open Resume PDF</span>
+            </a>
           </div>
         </div>
       )}

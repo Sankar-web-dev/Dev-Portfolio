@@ -2,13 +2,13 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowUp,
   Check,
   Copy,
   FileText,
   Mail,
+  Phone,
   Send,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
@@ -89,32 +89,47 @@ export function FinishLineSection({ onNavigate }: FinishLineSectionProps) {
 
           <div className="grid gap-10 lg:grid-cols-12">
             {/* Left: Direct Channels & Resume */}
-            <div className="space-y-4 lg:col-span-5">
-              {/* Email Card */}
-              <div className="clip-chamfer-sm border border-white/15 bg-[#141519]/95 p-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF1801]">
-                  DIRECT PIT RADIO // EMAIL
-                </span>
-                <div className="mt-2 flex items-center justify-between gap-3">
+            <div className="min-w-0 space-y-4 lg:col-span-5">
+              {/* Email & Phone Card */}
+              <div className="clip-chamfer-sm border border-white/15 bg-[#141519]/95 p-5 space-y-3">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF1801]">
+                    DIRECT PIT RADIO // EMAIL &amp; PHONE
+                  </span>
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <a
+                      href={`mailto:${DRIVER_PROFILE.email}`}
+                      className="flex items-center gap-2.5 font-hud text-base font-bold text-[#F5F5F5] hover:text-[#FF1801] sm:text-lg"
+                    >
+                      <Mail className="h-4 w-4 shrink-0 text-[#FF1801]" />
+                      <span className="break-all">{DRIVER_PROFILE.email}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      className="shrink-0 border border-white/15 bg-[#08090B] p-2 text-[#F5F5F5] transition-colors hover:border-[#FF1801]"
+                    >
+                      {copiedEmail ? (
+                        <Check className="h-4 w-4 text-[#00E676]" />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
                   <a
-                    href={`mailto:${DRIVER_PROFILE.email}`}
-                    className="flex items-center gap-2.5 font-hud text-base font-bold text-[#F5F5F5] hover:text-[#FF1801] sm:text-lg"
+                    href={`tel:${DRIVER_PROFILE.phone.replace(/\s+/g, "")}`}
+                    className="inline-flex items-center gap-2 font-mono text-xs text-[#F5F5F5] hover:text-[#FF1801]"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-[#FF1801]" />
-                    <span className="break-all">{DRIVER_PROFILE.email}</span>
+                    <Phone className="h-3.5 w-3.5 text-[#00E676]" />
+                    <span>{DRIVER_PROFILE.phone}</span>
                   </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="shrink-0 border border-white/15 bg-[#08090B] p-2 text-[#F5F5F5] transition-colors hover:border-[#FF1801]"
-                  >
-                    {copiedEmail ? (
-                      <Check className="h-4 w-4 text-[#00E676]" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </button>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#92949C]">
+                    {DRIVER_PROFILE.location}
+                  </span>
                 </div>
               </div>
 
@@ -156,29 +171,31 @@ export function FinishLineSection({ onNavigate }: FinishLineSectionProps) {
               </div>
 
               {/* Resume Download Card */}
-              <Link
-                href="/resume"
+              <a
+                href={DRIVER_PROFILE.resumePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="clip-chamfer-sm flex items-center justify-between border border-[#FF1801]/60 bg-[#FF1801]/12 p-5 transition-colors hover:bg-[#FF1801]/22"
               >
                 <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5 text-[#FF1801]" />
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF1801]">
-                      DRIVER CREDENTIALS DOSSIER
+                      OFFICIAL RESUME PDF
                     </p>
                     <p className="font-hud text-base font-bold text-[#F5F5F5]">
-                      View &amp; Download Resume (PDF / Print)
+                      Open / Download Resume (PDF)
                     </p>
                   </div>
                 </div>
                 <span className="font-mono text-xs font-bold uppercase text-[#F5F5F5]">
-                  OPEN →
+                  PDF →
                 </span>
-              </Link>
+              </a>
             </div>
 
             {/* Right: Interactive Contact Form */}
-            <div className="clip-chamfer-md border border-white/15 bg-[#141519]/95 p-6 sm:p-8 lg:col-span-7">
+            <div className="clip-chamfer-md min-w-0 border border-white/15 bg-[#141519]/95 p-6 sm:p-8 lg:col-span-7">
               <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-3">
                 <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#F5F5F5]">
                   SEND TRANSMISSION // GET IN TOUCH

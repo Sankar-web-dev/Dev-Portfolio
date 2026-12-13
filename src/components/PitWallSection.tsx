@@ -144,7 +144,7 @@ export function PitWallSection({ speedKmh, onReplayIntro }: PitWallSectionProps)
 
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Interaction 1: F1 Starting Lights Reaction Challenge */}
-          <div className="clip-chamfer-md relative overflow-hidden border border-white/15 bg-[#141519] p-6 sm:p-8 lg:col-span-6">
+          <div className="clip-chamfer-md relative min-w-0 overflow-hidden border border-white/15 bg-[#141519] p-6 sm:p-8 lg:col-span-6">
             <Image
               src="/images/cockpit-wheel.webp"
               alt="Formula 1 carbon steering wheel cockpit"
@@ -271,7 +271,7 @@ export function PitWallSection({ speedKmh, onReplayIntro }: PitWallSectionProps)
           </div>
 
           {/* Interaction 2: Livery Customizer & Live Scroll Speedometer */}
-          <div className="clip-chamfer-md flex flex-col justify-between border border-white/15 bg-[#141519] p-6 sm:p-8 lg:col-span-6">
+          <div className="clip-chamfer-md flex min-w-0 flex-col justify-between border border-white/15 bg-[#141519] p-6 sm:p-8 lg:col-span-6">
             <div>
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#FF1801]">
