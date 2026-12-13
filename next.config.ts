@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
-const isProd = process.env.NODE_ENV === "production";
-
 const nextConfig: NextConfig = {
   output: "export",
-  // GitHub Pages serves this repo at /<username>.github.io/Dev-Portfolio/
-  basePath: isProd ? "/Dev-Portfolio" : "",
+  // Custom domain sankar-dev.me serves at the root — no basePath.
+  // If the domain is removed, set this to "/Dev-Portfolio" (and BASE_PATH
+  // in src/lib/base-path.ts) so assets resolve under the project path.
+  basePath: "",
+  assetPrefix: "",
   images: {
     unoptimized: true,
     formats: ["image/avif", "image/webp"],
